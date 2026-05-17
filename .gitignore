@@ -1,0 +1,7 @@
+*.db
+*.db-shm
+*.db-wal
+server.exe
+.env
+.DS_Store
+tmp/

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reducate Auth Service</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Golang Backend Live Assignment</p>
+          <h1>Reducate Auth Console</h1>
+          <p class="lede">A clean JWT authentication demo with SQLite, role-based APIs, and a polished reviewer-friendly interface.</p>
+        </div>
+        <div class="status-card">
+          <span class="pulse"></span>
+          <div>
+            <strong>API Ready</strong>
+            <small>POST /signup, POST /login, GET /profile, GET /users</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel auth-panel">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="signup" type="button">Signup</button>
+            <button class="tab" data-tab="login" type="button">Login</button>
+          </div>
+
+          <form id="signupForm" class="form">
+            <label>Name<input name="name" placeholder="Admin User" required /></label>
+            <label>Email<input name="email" type="email" placeholder="admin@example.com" required /></label>
+            <label>Password<input name="password" type="password" placeholder="Minimum 8 characters" required /></label>
+            <label>Role
+              <select name="role">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+              </select>
+            </label>
+            <button class="primary" type="submit">Create account</button>
+          </form>
+
+          <form id="loginForm" class="form hidden">
+            <label>Email<input name="email" type="email" placeholder="admin@example.com" required /></label>
+            <label>Password<input name="password" type="password" placeholder="Your password" required /></label>
+            <button class="primary" type="submit">Login</button>
+          </form>
+        </div>
+
+        <div class="panel dashboard">
+          <div class="topline">
+            <div>
+              <p class="eyebrow">Session</p>
+              <h2 id="welcome">Not signed in</h2>
+            </div>
+            <button id="logoutBtn" class="ghost" type="button">Logout</button>
+          </div>
+
+          <div class="actions">
+            <button id="profileBtn" type="button">GET /profile</button>
+            <button id="usersBtn" type="button">GET /users</button>
+          </div>
+
+          <div class="profile-card" id="profileCard">
+            <span class="avatar">?</span>
+            <div>
+              <strong>Profile will appear here</strong>
+              <small>Login, then fetch your protected profile.</small>
+            </div>
+          </div>
+
+          <div class="users-wrap">
+            <div class="users-head">
+              <strong>Users</strong>
+              <small>Admin only</small>
+            </div>
+            <div id="usersList" class="users-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="console">
+        <div class="console-head">
+          <strong>API Response</strong>
+          <button id="clearBtn" type="button">Clear</button>
+        </div>
+        <pre id="output">{ "message": "Use the forms above to exercise the backend APIs." }</pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
